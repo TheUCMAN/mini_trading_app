@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Trading App</title>
+</head>
+<body>
+    <h1>Portfolio</h1>
+    <p>Cash: ${{ portfolio['cash'] }}</p>
+    <h2>Stocks:</h2>
+    <ul>
+        {% for symbol, shares in portfolio['stocks'].items() %}
+            <li>{{ symbol }}: {{ shares }} shares</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Buy Stock</h2>
+    <form action="/buy" method="post">
+        Symbol: <input type="text" name="symbol">
+        Shares: <input type="number" name="shares">
+        <input type="submit" value="Buy">
+    </form>
+
+    <h2>Sell Stock</h2>
+    <form action="/sell" method="post">
+        Symbol: <input type="text" name="symbol">
+        Shares: <input type="number" name="shares">
+        <input type="submit" value="Sell">
+    </form>
+</body>
+</html>
